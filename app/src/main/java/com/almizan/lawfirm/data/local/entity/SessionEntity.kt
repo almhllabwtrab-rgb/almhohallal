@@ -15,17 +15,21 @@ import androidx.room.PrimaryKey
             onDelete = ForeignKey.CASCADE
         )
     ],
-    indices = [Index(value = ["caseId"]), Index(value = ["sessionDateEpoch"])]
+    indices = [
+        Index(value = ["caseId"]),
+        Index(value = ["sessionDateEpoch"])
+    ]
 )
 data class SessionEntity(
-    @PrimaryKey(autoGenerate = true)
-    val id: Long = 0,
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val caseId: Long,
     val sessionDateEpoch: Long,
     val sessionTimeText: String = "09:00 ص",
     val whatHappened: String,
     val requiredForNext: String,
     val nextSessionDateEpoch: Long? = null,
-    val isCompleted: Boolean = false,
-    val createdAt: Long = System.currentTimeMillis()
+    val alarmEnabled: Boolean = true,
+    val alarmHour: Int = 20,
+    val alarmMinute: Int = 0,
+    val isCompleted: Boolean = false
 )
