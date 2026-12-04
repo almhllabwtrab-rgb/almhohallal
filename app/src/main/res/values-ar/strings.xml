@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">الميزان للمحاماة</string>
+    <string name="app_subtitle">منظومة إدارة مكاتب المحاماة والقضايا</string>
+    <string name="dashboard">الرئيسية</string>
+    <string name="daily_hearings">جدول الجلسات اليومية</string>
+    <string name="cases">القضايا</string>
+    <string name="inheritance_calc">حاسبة المواريث</string>
+    <string name="deadlines_calc">المدد القانونية</string>
+    <string name="backup_security">النسخ الاحتياطي والأمان</string>
+</resources>
