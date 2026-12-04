@@ -5,20 +5,19 @@ import androidx.room.PrimaryKey
 
 @Entity(tableName = "cases")
 data class CaseEntity(
-    @PrimaryKey(autoGenerate = true)
-    val id: Long = 0,
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val caseNumber: String,
-    val caseYear: String,
-    val caseType: String,         // مدني، جنائي، تجاري، أحوال شخصية، مواريث، إداري، عمالي
+    val caseYear: String = "",
+    val caseType: String,
     val courtName: String,
-    val circuitChamber: String,
+    val circuitChamber: String = "",
     val clientName: String,
     val clientPhone: String = "",
-    val clientRole: String,       // مدعي / مدعى عليه / مستأنف / مستأنف ضده
+    val clientRole: String,
     val opponentName: String,
     val opponentLawyer: String = "",
     val subject: String = "",
-    val status: String = "متداولة", // متداولة، محجوزة للحكم، مفصولة، موقوفة
+    val status: String = "متداولة",
     val agreedFees: Double = 0.0,
     val notes: String = "",
     val createdAt: Long = System.currentTimeMillis(),
