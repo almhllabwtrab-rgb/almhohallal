@@ -30,13 +30,13 @@ interface CaseDao {
 
 @Dao
 interface SessionDao {
-    @Query("SELECT * FROM sessions WHERE caseId = :caseId ORDER BY sessionDateMillis DESC")
+    @Query("SELECT * FROM sessions WHERE caseId = :caseId ORDER BY sessionDateEpoch DESC")
     fun getSessionsForCase(caseId: Long): Flow<List<SessionEntity>>
 
-    @Query("SELECT * FROM sessions WHERE sessionDateMillis >= :fromMillis ORDER BY sessionDateMillis ASC")
+    @Query("SELECT * FROM sessions WHERE sessionDateEpoch >= :fromMillis ORDER BY sessionDateEpoch ASC")
     fun getUpcomingSessions(fromMillis: Long): Flow<List<SessionEntity>>
 
-    @Query("SELECT * FROM sessions WHERE alarmEnabled = 1 AND sessionDateMillis > :nowMillis")
+    @Query("SELECT * FROM sessions WHERE alarmEnabled = 1 AND sessionDateEpoch > :nowMillis")
     suspend fun getAllScheduledAlarmSessions(nowMillis: Long): List<SessionEntity>
 
     @Query("SELECT * FROM sessions WHERE id = :sessionId")
@@ -59,9 +59,6 @@ interface DocumentDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertDocument(doc: DocumentEntity): Long
-
-    @Delete
-    suspend fun deleteDocument(doc: DocumentEntity)
 }
 
 @Dao
@@ -72,7 +69,7 @@ interface FeePaymentDao {
     @Query("SELECT COALESCE(SUM(amount), 0.0) FROM fee_payments")
     fun getTotalCollectedFees(): Flow<Double>
 
-    @Query("SELECT COALESCE(SUM(totalAgreedFee), 0.0) FROM cases")
+    @Query("SELECT COALESCE(SUM(agreedFees), 0.0) FROM cases")
     fun getTotalAgreedFees(): Flow<Double>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
